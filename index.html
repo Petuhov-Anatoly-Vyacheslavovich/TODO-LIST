@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Todo List Ultimate</title>
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="header-top">
+        <button class="icon-btn-header" id="theme-toggle" title="Сменить тему">🌙</button>
+        <button class="icon-btn-header" id="stats-btn" title="Статистика">📊</button>
+      </div>
+      <h1>✨ Мои Задачи</h1>
+      <p>Организуйте свой день эффективно</p>
+    </header>
+
+    <div class="input-section">
+      <div class="input-row">
+        <input type="text" id="task-input" placeholder="Что нужно сделать?" autocomplete="off">
+        <button class="btn btn-add" id="add-btn">➕ Добавить</button>
+      </div>
+      <div class="options-row">
+        <select class="select-styled" id="priority-select">
+          <option value="low">🔵 Низкий</option>
+          <option value="medium" selected>🟡 Средний</option>
+          <option value="high">🔴 Высокий</option>
+        </select>
+        <select class="select-styled" id="category-select">
+          <option value="general">📌 Общее</option>
+          <option value="work">💼 Работа</option>
+          <option value="personal">🏠 Личное</option>
+          <option value="study">📚 Учеба</option>
+          <option value="health">💪 Здоровье</option>
+          <option value="shopping">🛒 Покупки</option>
+        </select>
+        <input type="date" class="select-styled" id="date-input">
+      </div>
+    </div>
+
+    <div class="search-section">
+      <div class="search-wrapper">
+        <input type="text" id="search-input" placeholder="Поиск задач...">
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">📋 Все</button>
+      <button class="filter-btn" data-filter="active">⚡ Активные</button>
+      <button class="filter-btn" data-filter="completed">✅ Выполненные</button>
+      <button class="filter-btn" data-filter="high">🔴 Важные</button>
+    </div>
+
+    <ul class="task-list" id="task-list"></ul>
+
+    <div class="empty-state" id="empty-state">
+      <p>Список задач пуст</p>
+    </div>
+
+    <footer>
+      <div class="progress-section">
+        <div class="progress-header">
+          <span id="progress-text">Прогресс</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <span id="task-count" style="font-size: 0.9rem; color: var(--text-light); font-weight: 500;">0 задач</span>
+        <div class="footer-btns">
+          <button class="export-btn" id="export-btn">💾 Экспорт</button>
+          <button class="clear-btn" id="clear-completed">🗑️ Очистить</button>
+        </div>
+      </div>
+      <div class="shortcuts-hint">
+        <kbd>Ctrl</kbd>+<kbd>N</kbd> новая задача · <kbd>/</kbd> поиск · <kbd>Esc</kbd> закрыть
+      </div>
+    </footer>
+  </div>
+  <div class="modal" id="stats-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📊 Статистика</h2>
+        <button class="close-modal" id="close-modal">✕</button>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-total">0</div>
+          <div class="stat-label">Всего задач</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-completed">0</div>
+          <div class="stat-label">Выполнено</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-active">0</div>
+          <div class="stat-label">Активных</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-overdue">0</div>
+          <div class="stat-label">Просрочено</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">
+    <span id="toast-message">Задача удалена</span>
+    <button class="toast-undo" id="toast-undo">Отменить</button>
+  </div>
+  <script src="assets/scripts/script.js"></script>
+</body>
+</html>
